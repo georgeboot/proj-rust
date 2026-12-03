@@ -8,6 +8,8 @@
 - transform from an engineering CRS through a caller-supplied `Similarity3D` operation to an EPSG projected or compound CRS, then the registry's operation from there, and back; two frames positioned on the same CRS transform to each other, an area of interest in frame coordinates selects like one in the base CRS, and the reported operation names both steps. 2D conversions read frame coordinates on the frame's `h = 0` plane and fail for a near-vertical one; `Transform::engineering_base_crs` reports the CRS a frame is reached through. Frames without identifiers are the same frame only when their CRS and datum names both match
 - read and write WKT2 `ENGCRS`, WKT1 `LOCAL_CS`, and PROJJSON `EngineeringCRS` in `proj-wkt`
 - add `proj_wkt::OperationDefinition` with `parse_operation`, `operation_to_wkt2`, and `operation_to_projjson` for WKT2 `COORDINATEOPERATION` and PROJJSON `Transformation`, and `parse_bound_crs`, `bound_crs_to_wkt2`, and `bound_crs_to_projjson` for a frame bound to the CRS it is positioned on; `parse_crs` reads such a bound CRS as the frame, and `transform_from_crs_strings` and the `Proj` facade run its operation, applying a declared `+towgs84` or `+nadgrids` shift on the other side from the frame's base CRS
+- add `lookup_crs_areas_of_use`, the areas of use EPSG gives each registry CRS, such as "Austria - west of 11°50'E" for `EPSG:31257`, with the embedded registry format bumped to v13 to record them; areas across the antimeridian keep `west > east`
+
 ## 0.13.1 - 2026-11-01
 
 - fix incorrect longitude when converting southern Lambert Conformal Conic and Albers Equal Area coordinates back to geographic coordinates, including NSW Lambert (`EPSG:8058`) and Australian Albers (`EPSG:9473`)
